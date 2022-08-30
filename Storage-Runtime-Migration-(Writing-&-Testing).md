@@ -65,14 +65,6 @@ mod v1 {
     <T as Config>::OffchainDataLimit,
   >;
 
-  // This is here just for making the snippet smaller.
-  pub type MarketplaceDataHelper<T> = MarketplaceData<
-    <T as frame_system::Config>::AccountId,
-    BalanceOf<T>,
-    <T as Config>::AccountSizeLimit,
-    <T as Config>::OffchainDataLimit,
-  >;
-
   pub struct MigrationV1<T>(sp_std::marker::PhantomData<T>);
   impl<T: Config> OnRuntimeUpgrade for MigrationV1<T> {
     #[cfg(feature = "try-runtime")]
@@ -82,16 +74,6 @@ mod v1 {
     }
 
     fn on_runtime_upgrade() -> frame_support::weights::Weight {
-      // If you just want to update existing storage values without changing the storage shape
-      // then you would use translate_values.
-      Marketplaces::<T>::translate_values::<(u32, MarketplaceDataHelper<T>), _>(
-        |(_id, mut val)| {
-          val.commission_fee = None;
-
-          Some(val)
-        },
-      );
-
       // If you want to change the existing storage so that it looks differently (adding new
       // fields, deleting existing ones,....) then you would use translate.
       Marketplaces::<T>::translate(|_id, old: OldMarketplaceData<T>| {
@@ -114,7 +96,6 @@ mod v1 {
     }
   }
 }
-
 ```
 And the Hook would look like this:
 ```rust
