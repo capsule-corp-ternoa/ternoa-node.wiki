@@ -4,10 +4,31 @@ Usually when people talk about being a validator they don't know that this is ac
 In general going from the first to the last step isn't a difficult task and it can be done in 10 minutes. Just because this can be done really quick it doesn't mean anyone can do it. In the paragraph [Before you start](#before-you-start) I have listed all the things that a person needs to know or needs to do before he can start this journey.
 
 ## Before you start
-Makes sure that you are conformable with using a terminal(console) and that you already have experience in debuging terminal errors. Besides knowing how to use the terminal it's also important to know how to manage virtual machines. Your node for testing superposes can be tested on your local machine but for doing anything more critical it's important to have the node be running on a VM that has a high up-time.
+Makes sure that you are conformable with using a terminal(console) and that you already have experience in debuging terminal errors. Besides knowing how to use the terminal it's also important to know how to manage virtual machines. Your node for testing superposes can be tested on your local machine but for doing anything more critical it's important to have the node running on a VM that has a high up-time.
 
 If you have never used a terminal before or your struggle with it then this might not be something for you since you will encounter a lot of challenges that might cause more issues and problems.
 
-Having said that, make sure that you have already compiled the project before and that you have the Ternoa binary ready to be used. There are instructions on how to do that for Ubuntu, Fedora and Arch in the readme file or in the dockerimages. If you are running a different Linux flavor or a different OS you will need to figure out yourself what dependencies to install in order to build the project.
+Having said that, make sure that you have already compiled the project (in release mode) before and that you have the Ternoa binary ready to be used. There are instructions on how to do that for Ubuntu, Fedora and Arch in the readme file or in the dockerimages. If you are running a different Linux flavor or a different OS you will need to figure out yourself what dependencies to install in order to build the project.
 
-TBA
+## Using the right flags
+Once you have your binary ready, make sure that you place it in the right directory. For testing purposes it can be anywhere and for production environments it makes sense to place them inside `/usr/bin/` or on a separate disk like `/block/`. In my case the root folder of my binary is `/home/marko/Projects/test/`. In the same folder I have created another folder which is going to stored the data that the node will produce. In a production environment you would want to store that data on a separate disk.
+
+With the binary in the right place and with node-data folder ready, we can start our node by executing the binary with the following command and flags:
+
+`./ternoa --name MyRunningNode --validator -d ./node-data/ --chain alphanet`
+
+Let's go over those flags to see what they do:
+- `--name MyRunningNode`: This sets the name of the node. This name will be visible in the telemetry data. Depending on what chain has been chosen, the node will be visible either [here](https://telemetry.polkadot.io/#list/0x18bcdb75a0bba577b084878db2dc2546eb21504eaad4b564bb7d47f9d02b6ace) or [here](https://telemetry.polkadot.io/#list/0x6859c81ca95ef624c9dfe4dc6e3381c33e5d6509e35e147092bfbc780f777c4e).
+- `--validator`: This makes the node eligible to produce and finalize blocks. This also tells the node be in a archive mode which means it will store all the blocks instead of keeping only a few of them.
+- `-d ./node-data/`: This tells the node to store the blockchain and blockchain related data inside the `./node-data/` folder. Besides storing all the blocks and the latest state, this folder will contains all the private keys that the node will generate.
+- `--chain alphanet`: The last piece of information is to select a network which the node will connect. In this case `alphanet` is chosen but if you want to connect to Mainnet you would write `mainnet`.
+
+Once you start the node you will immediately see that it starts to sync all the blocks. This can take a while (the duration depends on your connection and machine speed) but generally it should be under 12 hours. On the telemetry you should see your node in gray and the block number should be increasing just like in my case:
+![image](https://user-images.githubusercontent.com/4882434/187669780-d93ed785-97fb-4fb2-90ac-9dfa388bac18.png)
+
+It's important to know if you plan to run multiple nodes that you in no case copy the node-data from one node to the other one. You could theoretically copy just the chain database from one node to speed up the sync process for other nodes but that is discouraged and there is a chance that by copying the whole node-data folder you will also copy the private keys of first node and put in danger your other nodes. Every single node needs to have it's own private keys and if you decide to share them the system will penalize you.
+
+Having said that, congratulations to you because you are now officially running a validator node. Does this makes you a validator? Ehmm, not yet.
+
+
+ TBA
