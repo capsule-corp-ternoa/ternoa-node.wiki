@@ -1,5 +1,5 @@
 # Overview
-Usually when people talk about being a validator they don't know that this is actually a three step process. The first step is to run a node in the validator mode, the second step is to generate session keys and the third step is to bond CAPS and to use our session keys in order to register our validator node.
+Usually when people talk about being a validator they don't know that this is actually a three step process. The first step is to run a node in the validator mode, the second step is to generate session key and the third step is to bond CAPS and to use our session key in order to register our validator node.
 
 In general going from the first to the last step isn't a difficult task and it can be done in 10 minutes. Just because this can be done really quick it doesn't mean anyone can do it. In the paragraph [Before you start](#before-you-start) I have listed all the things that a person needs to know or needs to do before he can start this journey.
 
@@ -31,19 +31,42 @@ It's important to know if you plan to run multiple nodes that you in no case cop
 
 Having said that, congratulations to you because you are now officially running a validator node. Does this makes you a validator? Ehmm, not yet.
 
-## Generating the session keys
-I am not going to go into too much details on what are the sessions keys and why do we need them but it's good to know that some math operations like building and finalizing blocks require us to provide a private key to do it. There are couple of those math operations that need that kind of input and all those private keys mashed up together we call session keys.
+## Generating the session key
+I am not going to go into too much details on what are the session keys and why do we need them but it's good to know that some math operations like building and finalizing blocks require us to provide a private key to do it. There are couple of those math operations that need that kind of input and all those private keys mashed up together we call session key.
 
 To generate all those private keys we just need to have our node up and running and we need to execute the following command:
 ```bash
 curl -H "Content-Type: application/json" -d '{"id":1, "jsonrpc":"2.0", "method": "author_rotateKeys", "params":[]}' http://localhost:9933
 ```
-The output of this command is a JSON formatted data that includes our session keys inside the `result` field. This output should be stored somewhere safe since it will be used later. Example of the command output:
+The output of this command is a JSON formatted data that includes our session key inside the `result` field. This output should be stored somewhere safe since it will be used later. Example of the command output:
 ```json
-{"jsonrpc":"2.0","result":"0x497804e4cd969a3c99d1a475e66a7f31c98fc7fc92a55bc0807a7146dc305688fac684581c33c1c35b315fbcf56d5b1b6ab5b7e14183c4e2c817d97904c4420eee64168d476aece50b8a9335647df7afcb37930e336ed48c3ceb71ca0ea151208e396798021accbb4559afb461bbc0783a153d8947ea9f32bf547e7c1e9ebc16","id":1}
+{"jsonrpc":"2.0","result":"0x53c11edd560a0701b54399284c63113df32ddede0e37685dfcdcc5a5c9c9b30aee74e2c6f05acf31eef39e4df8b08e85f67c517b3f049c3849808f0610c72c538a0ac2d1122ab8dde2b41216e64718de39dffe7ed10b230bb038429bec9c0329eafca220c00b6d27ae9bc4a105a4b1854fca1b824946c86c7919c39c49c3544e","id":1}
 ```
 
 Besides this output we can cd into `/node-data/chains/alphanet-live/keystore/` and see for ourselves that those keys are really generated and stored.
+
 ![image](https://user-images.githubusercontent.com/4882434/187672057-f8b7f4d9-8a38-4628-a362-4e00781f991d.png)
 
 One more step and we are done. The next part is done via Polkadot JS APPS UI so we don't need to use the terminal anymore (unless you use [W3M](http://w3m.sourceforge.net/) :smile:  )
+
+## Bonding CAPS and becoming a real validator
+So far what we have done is that we have a running node that is fully synced and we generated the session key. Now we need to visit the Polkadot JS APPS page [Alphanet](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Falphanet.ternoa.com#/explorer) or [Mainnet](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fmainnet.ternoa.network#/explorer) and make sure that we have two accounts. One of those accounts is going to be used as the controller and the other is going to be used as the stash. More about this concept [here](https://www.holdpolkadot.com/post/stash-account-controller-account-on-polkadot-and-kusama). Here I will be using my two accounts `Marko-Controller` and `Marko-Stash`
+
+![image](https://user-images.githubusercontent.com/4882434/187676270-5b224f06-f044-4fff-a3ae-b0625d5dcd07.png)
+
+The next step is to navigate to `Network->Staking->Accounts`, click on `Stash` button and follow the on screen instructions. Make sure that you bond more than 150k CAPS so that you become eligible to be a validator. Here is how the screen looked for me:
+
+![image](https://user-images.githubusercontent.com/4882434/187676860-40b66e0d-3c31-4c51-8523-3a88909477e4.png)
+
+After bonding we are now have a choice to either use our bond to nominate or to set the session key. Let's set the session keys. Here how it looked for me:
+
+![image](https://user-images.githubusercontent.com/4882434/187677437-06ddec6b-deb0-4b51-b89f-63b2d5bf8eec.png)
+
+Besides the `Nominate` button we should now see the `Validate` button. Click on it and follow the on screen instructions. Once that's done you are now officially a validator :)
+
+The whole process of Bond, Set Session Keys and Validate can be done in one go by pressing the `Validator` button instead of `Stash` but in the end the result is the same. This is how it looked for me in the end:
+
+![image](https://user-images.githubusercontent.com/4882434/187678014-4978f63d-7193-4740-80ed-0181ef6d0db3.png)
+
+# This is just the start...
+This was just a short guide on how to set up the node and the JS APP part in order to be a validator. What's missing from here and what's also super important is the information on how to properly setup the VM so that is secure and how to set up telemetry software to observer the node. Maybe in the future we will have a guide for this but a lot info can be found online and it's your responsibility as a node operator to use the best practices in this field :smile_cat: 
