@@ -14,8 +14,9 @@ Having said that, make sure that you have already compiled the project (in relea
 Once you have your binary ready, make sure that you place it in the right directory. For testing purposes it can be anywhere and for production environments it makes sense to place them inside `/usr/bin/` or on a separate disk like `/block/`. In my case the root folder of my binary is `/home/marko/Projects/test/`. In the same folder I have created another folder which is going to stored the data that the node will produce. In a production environment you would want to store that data on a separate disk.
 
 With the binary in the right place and with node-data folder ready, we can start our node by executing the binary with the following command and flags:
-
-`./ternoa --name MyRunningNode --validator -d ./node-data/ --chain alphanet`
+```bash
+./ternoa --name MyRunningNode --validator -d ./node-data/ --chain alphanet
+```
 
 Let's go over those flags to see what they do:
 - `--name MyRunningNode`: This sets the name of the node. This name will be visible in the telemetry data. Depending on what chain has been chosen, the node will be visible either [here](https://telemetry.polkadot.io/#list/0x18bcdb75a0bba577b084878db2dc2546eb21504eaad4b564bb7d47f9d02b6ace) or [here](https://telemetry.polkadot.io/#list/0x6859c81ca95ef624c9dfe4dc6e3381c33e5d6509e35e147092bfbc780f777c4e).
@@ -30,5 +31,19 @@ It's important to know if you plan to run multiple nodes that you in no case cop
 
 Having said that, congratulations to you because you are now officially running a validator node. Does this makes you a validator? Ehmm, not yet.
 
+## Generating the session keys
+I am not going to go into too much details on what are the sessions keys and why do we need them but it's good to know that some math operations like building and finalizing blocks require us to provide a private key to do it. There are couple of those math operations that need that kind of input and all those private keys mashed up together we call session keys.
 
- TBA
+To generate all those private keys we just need to have our node up and running and we need to execute the following command:
+```bash
+curl -H "Content-Type: application/json" -d '{"id":1, "jsonrpc":"2.0", "method": "author_rotateKeys", "params":[]}' http://localhost:9933
+```
+The output of this command is a JSON formatted data that includes our session keys inside the `result` field. This output should be stored somewhere safe since it will be used later. Example of the command output:
+```json
+{"jsonrpc":"2.0","result":"0x497804e4cd969a3c99d1a475e66a7f31c98fc7fc92a55bc0807a7146dc305688fac684581c33c1c35b315fbcf56d5b1b6ab5b7e14183c4e2c817d97904c4420eee64168d476aece50b8a9335647df7afcb37930e336ed48c3ceb71ca0ea151208e396798021accbb4559afb461bbc0783a153d8947ea9f32bf547e7c1e9ebc16","id":1}
+```
+
+Besides this output we can cd into `/node-data/chains/alphanet-live/keystore/` and see for ourselves that those keys are really generated and stored.
+![image](https://user-images.githubusercontent.com/4882434/187672057-f8b7f4d9-8a38-4628-a362-4e00781f991d.png)
+
+One more step and we are done. The next part is done via Polkadot JS APPS UI so we don't need to use the terminal anymore (unless you use [W3M](http://w3m.sourceforge.net/) :smile:  )
