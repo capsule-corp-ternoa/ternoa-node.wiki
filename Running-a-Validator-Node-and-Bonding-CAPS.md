@@ -15,7 +15,7 @@ Once you have your binary ready, make sure that you place it in the right direct
 
 With the binary in the right place and with node-data folder ready, we can start our node by executing the binary with the following command and flags:
 ```bash
-./ternoa --name MyRunningNode --validator -d ./node-data/ --chain alphanet
+./ternoa --name MyRunningNode --validator -d ./node-data/ --chain alphanet --state-pruning archive
 ```
 
 Let's go over those flags to see what they do:
