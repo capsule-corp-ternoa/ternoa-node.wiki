@@ -23,6 +23,7 @@ Let's go over those flags to see what they do:
 - `--validator`: This makes the node eligible to produce and finalize blocks. This also tells the node be in a archive mode which means it will store all the blocks instead of keeping only a few of them.
 - `-d ./node-data/`: This tells the node to store the blockchain and blockchain related data inside the `./node-data/` folder. Besides storing all the blocks and the latest state, this folder will contains all the private keys that the node will generate.
 - `--chain alphanet`: The last piece of information is to select a network which the node will connect. In this case `alphanet` is chosen but if you want to connect to Mainnet you would write `mainnet`.
+- `--state-pruning archive`: This is optional. With this flag the node will store all the block states. This will significantly increase the size of storage.
 
 Once you start the node you will immediately see that it starts to sync all the blocks. This can take a while (the duration depends on your connection and machine speed) but generally it should be under 12 hours. On the telemetry you should see your node in gray and the block number should be increasing just like in my case:
 ![image](https://user-images.githubusercontent.com/4882434/187669780-d93ed785-97fb-4fb2-90ac-9dfa388bac18.png)
