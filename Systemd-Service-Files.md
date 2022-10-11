@@ -43,7 +43,7 @@ location: `/etc/systemd/system/ternoa.service `
 Description=Ternoa Boot Node By Ternoa.com
 
 [Service]
-ExecStart=/usr/bin/ternoa --name ternoa-boot--chain mainnet -d /block/chain/node-data --state-pruning archive --validator --node-key XXX
+ExecStart=/usr/bin/ternoa --name ternoa-boot --chain mainnet -d /block/chain/node-data --state-pruning archive --validator --node-key XXX
 WorkingDirectory=/usr/bin
 KillSignal=SIGINT
 User=root
