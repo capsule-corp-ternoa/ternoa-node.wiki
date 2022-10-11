@@ -5,8 +5,13 @@ sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/privat
 sudo openssl dhparam -out /etc/ssl/certs/dhparam.pem 2048
 ```
 
+After that run this commands:
+```
+cd /etc/nginx/sites-enabled
+nano ternoa
+```
 
-Save the following to this path: `/etc/nginx/sites-enabled/ternoa`
+Paste the following text and do save-exit.
 (Make sure that you change the SERVER_ADDRESS to to machine IP)
 ```
 server {
