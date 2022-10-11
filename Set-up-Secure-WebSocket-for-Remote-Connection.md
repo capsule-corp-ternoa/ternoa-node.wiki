@@ -12,7 +12,7 @@ nano ternoa
 ```
 
 Paste the following text and do save-exit.
-(Make sure that you change the SERVER_ADDRESS to to machine IP)
+(Make sure that you change the SERVER_ADDRESS to your VM machine IP)
 ```
 server {
 
