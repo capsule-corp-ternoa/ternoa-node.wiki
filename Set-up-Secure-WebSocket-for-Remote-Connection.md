@@ -56,3 +56,8 @@ After that run the following command:
 ```
 sudo service nginx restart
 ```
+
+# Important!
+Every websocket connection bootstraps itself with https first, so to allow the certificate, visit the IP of your machine in the browser prefixed with https, like so: https://MY_IP. This should produce a "Not private" warning which you can skip by going to "Advanced" and the clicking on "Proceed to Site". You have now whitelisted this IP and its self-signed certificate for connecting.
+
+
