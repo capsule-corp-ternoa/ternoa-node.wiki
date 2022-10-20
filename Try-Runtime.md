@@ -4,5 +4,5 @@ RUST_LOG=runtime=trace,try-runtime::cli=trace,executor=trace  ./ternoa try-runti
 ```
 
 TODO @Ghali:
-- Write what `--no-spec-name-check` means
+- Write what `--no-spec-check-panic` means
 - The IP address passed to the `-u` flag needs to be the IP of the machine and not the DNS name. It's also important to write the port number at the end of the IP.
